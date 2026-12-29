@@ -1,0 +1,6 @@
+{
+  "name": "Bobo Bedtime Stories",
+  "description": "5-minute bedtime moral stories for kids ages 3-7 about sharing, kindness, honesty, patience, and courage with Bobo, Pinky, Freddy, Tuki, and Benny.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

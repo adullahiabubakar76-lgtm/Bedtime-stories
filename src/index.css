@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo 2", cursive, sans-serif;
+  --font-sans: "Nunito", system-ui, -apple-system, sans-serif;
+  --color-night-navy: #1E2A5A;
+  --color-warm-cream: #FFF7E8;
+  --color-coral-pink: #FF7B8A;
+  --color-sunny-yellow: #FFC94D;
+  --color-mint-green: #7ED6B2;
+  --color-soft-lavender: #B8A9E8;
+  --color-sky-blue: #7EC8F7;
+  --color-ink-navy: #232946;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Nunito", system-ui, -apple-system, sans-serif;
+    background-color: #FFF7E8;
+    color: #232946;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Baloo 2", cursive, sans-serif;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes cloud-drift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(14px);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.animate-twinkle-slow {
+  animation: twinkle 5.2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: gentle-float 5.5s ease-in-out infinite;
+}
+
+.animate-cloud {
+  animation: cloud-drift 11s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-twinkle,
+  .animate-twinkle-slow,
+  .animate-float,
+  .animate-cloud {
+    animation: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+  }
+}

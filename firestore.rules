@@ -1,0 +1,357 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidStorySlug(slug) {
+      return slug is string && slug.size() >= 1 && slug.size() <= 100 && slug.matches('^[a-z0-9-]+$');
+    }
+
+    function isValidSafeUrl(url) {
+      return url is string && (
+        url == ''
+        || (url.size() <= 1500 && url.matches('^(/src/assets/|https://).*$'))
+        || (url.size() <= 220000 && url.matches('^data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$'))
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'adullahiabubakar76@gmail.com'
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidStoryStats(data, storyId) {
+      return data.keys().hasAll(['storyId', 'likesCount', 'commentsCount', 'updatedAt'])
+        && data.keys().hasOnly(['storyId', 'likesCount', 'commentsCount', 'updatedAt'])
+        && isValidStorySlug(storyId)
+        && data.storyId == storyId
+        && data.likesCount is int
+        && data.likesCount >= 0
+        && data.commentsCount is int
+        && data.commentsCount >= 0
+        && data.updatedAt == request.time;
+    }
+
+    function isValidStoryLike(data, likeId) {
+      return data.keys().hasAll(['storyId', 'userId', 'createdAt'])
+        && data.keys().hasOnly(['storyId', 'userId', 'createdAt'])
+        && isValidStorySlug(data.storyId)
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && likeId == data.storyId + '__' + request.auth.uid
+        && data.createdAt == request.time;
+    }
+
+    function isValidStoryComment(data) {
+      return data.keys().hasAll(['storyId', 'authorId', 'authorName', 'text', 'createdAt'])
+        && data.keys().hasOnly(['storyId', 'authorId', 'authorName', 'text', 'createdAt'])
+        && isValidStorySlug(data.storyId)
+        && isValidId(data.authorId)
+        && data.authorId == request.auth.uid
+        && data.authorName is string
+        && data.authorName.size() >= 1
+        && data.authorName.size() <= 60
+        && data.text is string
+        && data.text.size() >= 1
+        && data.text.size() <= 400
+        && data.createdAt == request.time;
+    }
+
+    function isValidManagedStoryCore(data, storyId) {
+      return isValidStorySlug(storyId)
+        && data.id == storyId
+        && data.number is int && data.number >= 1 && data.number <= 500
+        && data.status in ['published', 'draft']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.moral is string && data.moral.size() >= 1 && data.moral.size() <= 40
+        && data.secondaryMorals is list && data.secondaryMorals.size() <= 5
+        && (data.secondaryMorals.size() == 0 || data.secondaryMorals[0] is string)
+        && data.ageRange is string && data.ageRange.size() >= 1 && data.ageRange.size() <= 30
+        && data.minAge is int && data.minAge >= 1 && data.minAge <= 12
+        && data.maxAge is int && data.maxAge >= data.minAge && data.maxAge <= 12
+        && data.readTime is string && data.readTime.size() >= 1 && data.readTime.size() <= 20
+        && data.goodFor is string && data.goodFor.size() >= 1 && data.goodFor.size() <= 120
+        && data.characterId in ['bobo', 'pinky', 'freddy', 'tuki', 'benny'];
+    }
+
+    function isValidManagedStoryContent(data) {
+      return data.coverBg is string && data.coverBg.matches('^#[0-9A-Fa-f]{6}$')
+        && data.coverAccent is string && data.coverAccent.matches('^#[0-9A-Fa-f]{6}$')
+        && data.sceneMotif is string && data.sceneMotif.size() >= 1 && data.sceneMotif.size() <= 30
+        && data.activePlay is bool
+        && isValidSafeUrl(data.coverImage)
+        && data.scenes is list && data.scenes.size() <= 10
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 400
+        && data.paragraphs is list && data.paragraphs.size() >= 1 && data.paragraphs.size() <= 40
+        && data.paragraphs[0] is string
+        && data.repeatPhrase is string && data.repeatPhrase.size() >= 1 && data.repeatPhrase.size() <= 200
+        && data.moralBox is string && data.moralBox.size() >= 1 && data.moralBox.size() <= 400
+        && data.parentQuestion is string && data.parentQuestion.size() >= 1 && data.parentQuestion.size() <= 300
+        && data.goodnightEnding is string && data.goodnightEnding.size() >= 1 && data.goodnightEnding.size() <= 500
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    function isValidManagedStory(data, storyId) {
+      return data.keys().hasAll([
+          'id', 'number', 'status', 'title', 'moral', 'secondaryMorals',
+          'ageRange', 'minAge', 'maxAge', 'readTime', 'goodFor', 'characterId',
+          'coverBg', 'coverAccent', 'sceneMotif', 'activePlay', 'coverImage',
+          'scenes', 'summary', 'paragraphs', 'repeatPhrase', 'moralBox',
+          'parentQuestion', 'goodnightEnding', 'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'number', 'status', 'title', 'moral', 'secondaryMorals',
+          'ageRange', 'minAge', 'maxAge', 'readTime', 'goodFor', 'characterId',
+          'coverBg', 'coverAccent', 'sceneMotif', 'activePlay', 'coverImage',
+          'scenes', 'summary', 'paragraphs', 'repeatPhrase', 'moralBox',
+          'parentQuestion', 'goodnightEnding', 'exercises', 'updatedBy', 'updatedAt'
+        ])
+        && isValidManagedStoryCore(data, storyId)
+        && isValidManagedStoryContent(data)
+        && (!('exercises' in data) || (
+          data.exercises is map
+          && data.exercises.keys().hasOnly(['quiz', 'activeMoveTitle', 'activeMovePrompt', 'kindnessMission'])
+        ));
+    }
+
+    function isValidSiteConfigCopy(data) {
+      return data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 80
+        && data.announcementEnabled is bool
+        && data.announcementText is string && data.announcementText.size() <= 200
+        && data.heroEyebrow is string && data.heroEyebrow.size() >= 1 && data.heroEyebrow.size() <= 100
+        && data.heroTitle is string && data.heroTitle.size() >= 1 && data.heroTitle.size() <= 140
+        && data.heroSubtitle is string && data.heroSubtitle.size() >= 1 && data.heroSubtitle.size() <= 320
+        && data.heroPrimaryCta is string && data.heroPrimaryCta.size() >= 1 && data.heroPrimaryCta.size() <= 50
+        && data.heroSecondaryCta is string && data.heroSecondaryCta.size() >= 1 && data.heroSecondaryCta.size() <= 50
+        && isValidSafeUrl(data.heroImage)
+        && isValidStorySlug(data.featuredStoryId)
+        && data.featuredEyebrow is string && data.featuredEyebrow.size() >= 1 && data.featuredEyebrow.size() <= 80
+        && data.featuredHeading is string && data.featuredHeading.size() >= 1 && data.featuredHeading.size() <= 100
+        && data.trustItems is list && data.trustItems.size() <= 6
+        && (data.trustItems.size() == 0 || data.trustItems[0] is string);
+    }
+
+    function isValidSiteConfigSections(data) {
+      return data.charactersHeading is string && data.charactersHeading.size() >= 1 && data.charactersHeading.size() <= 80
+        && data.charactersSubheading is string && data.charactersSubheading.size() >= 1 && data.charactersSubheading.size() <= 240
+        && data.parentsEyebrow is string && data.parentsEyebrow.size() >= 1 && data.parentsEyebrow.size() <= 80
+        && data.parentsHeading is string && data.parentsHeading.size() >= 1 && data.parentsHeading.size() <= 100
+        && data.parentsBody is string && data.parentsBody.size() >= 1 && data.parentsBody.size() <= 350
+        && data.signupHeading is string && data.signupHeading.size() >= 1 && data.signupHeading.size() <= 100
+        && data.signupSubheading is string && data.signupSubheading.size() >= 1 && data.signupSubheading.size() <= 240
+        && data.footerTagline is string && data.footerTagline.size() >= 1 && data.footerTagline.size() <= 240
+        && data.footerCopyright is string && data.footerCopyright.size() >= 1 && data.footerCopyright.size() <= 160
+        && data.showHero is bool
+        && data.showTrustBar is bool
+        && data.showTonightsPick is bool
+        && data.showBrowseFilters is bool
+        && data.showCharactersSection is bool
+        && data.showParentsSection is bool
+        && data.enableLikes is bool
+        && data.enableComments is bool
+        && data.enableExercises is bool
+        && data.enableShareButton is bool
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll([
+          'brandName', 'announcementEnabled', 'announcementText',
+          'heroEyebrow', 'heroTitle', 'heroSubtitle', 'heroPrimaryCta', 'heroSecondaryCta', 'heroImage',
+          'featuredStoryId', 'featuredEyebrow', 'featuredHeading', 'trustItems',
+          'charactersHeading', 'charactersSubheading',
+          'parentsEyebrow', 'parentsHeading', 'parentsBody', 'signupHeading', 'signupSubheading',
+          'footerTagline', 'footerCopyright',
+          'showHero', 'showTrustBar', 'showTonightsPick', 'showBrowseFilters',
+          'showCharactersSection', 'showParentsSection',
+          'enableLikes', 'enableComments', 'enableExercises', 'enableShareButton',
+          'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'brandName', 'announcementEnabled', 'announcementText',
+          'heroEyebrow', 'heroTitle', 'heroSubtitle', 'heroPrimaryCta', 'heroSecondaryCta', 'heroImage',
+          'featuredStoryId', 'featuredEyebrow', 'featuredHeading', 'trustItems',
+          'charactersHeading', 'charactersSubheading',
+          'parentsEyebrow', 'parentsHeading', 'parentsBody', 'signupHeading', 'signupSubheading',
+          'footerTagline', 'footerCopyright',
+          'showHero', 'showTrustBar', 'showTonightsPick', 'showBrowseFilters',
+          'showCharactersSection', 'showParentsSection',
+          'enableLikes', 'enableComments', 'enableExercises', 'enableShareButton',
+          'updatedBy', 'updatedAt'
+        ])
+        && isValidSiteConfigCopy(data)
+        && isValidSiteConfigSections(data);
+    }
+
+    function isValidManagedCharacter(data, characterId) {
+      return data.keys().hasAll([
+          'id', 'order', 'name', 'species', 'role', 'traits',
+          'outfit', 'bio', 'image', 'emoji', 'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'order', 'name', 'species', 'role', 'traits',
+          'outfit', 'bio', 'image', 'emoji', 'updatedBy', 'updatedAt'
+        ])
+        && characterId in ['bobo', 'pinky', 'freddy', 'tuki', 'benny']
+        && data.id == characterId
+        && data.order is int && data.order >= 1 && data.order <= 20
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 40
+        && data.species is string && data.species.size() >= 1 && data.species.size() <= 50
+        && data.role is string && data.role.size() >= 1 && data.role.size() <= 60
+        && data.traits is string && data.traits.size() >= 1 && data.traits.size() <= 140
+        && data.outfit is string && data.outfit.size() >= 1 && data.outfit.size() <= 120
+        && data.bio is string && data.bio.size() >= 1 && data.bio.size() <= 320
+        && isValidSafeUrl(data.image)
+        && data.emoji is string && data.emoji.size() >= 1 && data.emoji.size() <= 12
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAdminMember(data, adminUid) {
+      return data.keys().hasAll(['uid', 'label', 'addedBy', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'label', 'addedBy', 'createdAt'])
+        && isValidId(adminUid)
+        && data.uid == adminUid
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 80
+        && data.addedBy == request.auth.uid
+        && data.createdAt == request.time;
+    }
+
+    // Admin membership records (no public reads)
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidAdminMember(incoming(), adminUid);
+      allow update: if isAdmin() && isValidAdminMember(incoming(), adminUid) && incoming().uid == existing().uid;
+      allow delete: if isAdmin() && isValidId(adminUid);
+    }
+
+    // Admin-published stories (published stories readable publicly; drafts admin-only)
+    match /stories/{storyId} {
+      allow get: if isValidStorySlug(storyId) && (existing().status == 'published' || isAdmin());
+      allow list: if resource.data.status == 'published' || isAdmin();
+      allow create: if isAdmin() && isValidManagedStory(incoming(), storyId);
+      allow update: if isAdmin() && isValidManagedStory(incoming(), storyId) && incoming().id == existing().id;
+      allow delete: if isAdmin() && isValidStorySlug(storyId);
+    }
+
+    // Frontend storefront configuration & visibility toggles
+    match /siteConfig/{configId} {
+      allow get: if configId == 'frontend';
+      allow list: if false;
+      allow create: if isAdmin() && configId == 'frontend' && isValidSiteConfig(incoming());
+      allow update: if isAdmin() && configId == 'frontend' && isValidSiteConfig(incoming());
+      allow delete: if false;
+    }
+
+    // Editable Meet Bobo & Friends characters
+    match /characters/{characterId} {
+      allow get: if isValidId(characterId);
+      allow list: if resource.data.order >= 1 || isAdmin();
+      allow create: if isAdmin() && isValidManagedCharacter(incoming(), characterId);
+      allow update: if isAdmin() && isValidManagedCharacter(incoming(), characterId) && incoming().id == existing().id;
+      allow delete: if isAdmin() && isValidId(characterId);
+    }
+
+    // Public non-PII story counters
+    match /storyStats/{storyId} {
+      allow get: if isValidStorySlug(storyId);
+      allow list: if resource.data.likesCount >= 0;
+
+      allow create: if isVerified()
+        && isValidId(storyId)
+        && isValidStoryStats(incoming(), storyId)
+        && (
+          (incoming().likesCount == 1 && incoming().commentsCount == 0 && existsAfter(/databases/$(database)/documents/storyLikes/$(storyId + '__' + request.auth.uid)))
+          || (incoming().likesCount == 0 && incoming().commentsCount == 1)
+        );
+
+      allow update: if isVerified()
+        && isValidId(storyId)
+        && isValidStoryStats(incoming(), storyId)
+        && incoming().storyId == existing().storyId
+        && (
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt'])
+            && incoming().commentsCount == existing().commentsCount
+            && (
+              (incoming().likesCount == existing().likesCount + 1 && existsAfter(/databases/$(database)/documents/storyLikes/$(storyId + '__' + request.auth.uid)))
+              || (incoming().likesCount == existing().likesCount - 1 && !existsAfter(/databases/$(database)/documents/storyLikes/$(storyId + '__' + request.auth.uid)))
+            )
+          )
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['commentsCount', 'updatedAt'])
+            && incoming().likesCount == existing().likesCount
+            && (
+              incoming().commentsCount == existing().commentsCount + 1
+              || incoming().commentsCount == existing().commentsCount - 1
+            )
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // Per-user likes (private to user, atomic with storyStats)
+    match /storyLikes/{likeId} {
+      allow get: if isSignedIn() && isValidId(likeId) && existing().userId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+
+      allow create: if isVerified()
+        && isValidId(likeId)
+        && isValidStoryLike(incoming(), likeId)
+        && existsAfter(/databases/$(database)/documents/storyStats/$(incoming().storyId));
+
+      allow update: if false;
+
+      allow delete: if isVerified()
+        && isValidId(likeId)
+        && existing().userId == request.auth.uid
+        && getAfter(/databases/$(database)/documents/storyStats/$(existing().storyId)).data.likesCount >= 0;
+    }
+
+    // Public family & friend story comments (no PII)
+    match /storyComments/{commentId} {
+      allow get: if isValidId(commentId);
+      allow list: if resource.data.storyId is string || isAdmin();
+
+      allow create: if isVerified()
+        && isValidId(commentId)
+        && isValidStoryComment(incoming())
+        && existsAfter(/databases/$(database)/documents/storyStats/$(incoming().storyId));
+
+      allow update: if false;
+
+      allow delete: if isVerified()
+        && isValidId(commentId)
+        && (existing().authorId == request.auth.uid || isAdmin());
+    }
+  }
+}

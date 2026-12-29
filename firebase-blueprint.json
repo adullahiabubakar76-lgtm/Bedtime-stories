@@ -1,0 +1,406 @@
+{
+  "entities": {
+    "StoryStats": {
+      "title": "StoryStats",
+      "description": "Public aggregate likes and comments counters for a single bedtime story.",
+      "type": "object",
+      "properties": {
+        "storyId": {
+          "type": "string",
+          "description": "Unique identifier of the story matching the client catalog.",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "likesCount": {
+          "type": "number",
+          "description": "Total number of likes for this story."
+        },
+        "commentsCount": {
+          "type": "number",
+          "description": "Total number of comments for this story."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": ["storyId", "likesCount", "commentsCount", "updatedAt"]
+    },
+    "StoryLike": {
+      "title": "StoryLike",
+      "description": "Per-user like record ensuring one like per signed-in user per story.",
+      "type": "object",
+      "properties": {
+        "storyId": {
+          "type": "string",
+          "description": "Story identifier.",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user who liked the story.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the like was created."
+        }
+      },
+      "required": ["storyId", "userId", "createdAt"]
+    },
+    "StoryComment": {
+      "title": "StoryComment",
+      "description": "Parent or friend comment on a bedtime story.",
+      "type": "object",
+      "properties": {
+        "storyId": {
+          "type": "string",
+          "description": "Story identifier.",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the comment author.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Friendly display name shown beside the comment.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "text": {
+          "type": "string",
+          "description": "Comment message text.",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the comment was created."
+        }
+      },
+      "required": ["storyId", "authorId", "authorName", "text", "createdAt"]
+    },
+    "ManagedStory": {
+      "title": "ManagedStory",
+      "description": "Admin-managed bedtime or active-play story published to the storefront.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "number": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "draft"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "moral": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "secondaryMorals": {
+          "type": "array"
+        },
+        "ageRange": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "minAge": {
+          "type": "number"
+        },
+        "maxAge": {
+          "type": "number"
+        },
+        "readTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "goodFor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "characterId": {
+          "type": "string",
+          "enum": ["bobo", "pinky", "freddy", "tuki", "benny"]
+        },
+        "coverBg": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "coverAccent": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "sceneMotif": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "activePlay": {
+          "type": "boolean"
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 220000
+        },
+        "scenes": {
+          "type": "array"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "paragraphs": {
+          "type": "array"
+        },
+        "repeatPhrase": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "moralBox": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "parentQuestion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "goodnightEnding": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "exercises": {
+          "type": "object",
+          "properties": {
+            "activeMoveTitle": { "type": "string", "maxLength": 120 },
+            "activeMovePrompt": { "type": "string", "maxLength": 500 },
+            "kindnessMission": { "type": "array" },
+            "quiz": { "type": "array" }
+          }
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "status",
+        "title",
+        "moral",
+        "secondaryMorals",
+        "ageRange",
+        "minAge",
+        "maxAge",
+        "readTime",
+        "goodFor",
+        "characterId",
+        "coverBg",
+        "coverAccent",
+        "sceneMotif",
+        "activePlay",
+        "coverImage",
+        "scenes",
+        "summary",
+        "paragraphs",
+        "repeatPhrase",
+        "moralBox",
+        "parentQuestion",
+        "goodnightEnding",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Admin-controlled frontend content, featured story, banners, and feature toggles.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "announcementEnabled": { "type": "boolean" },
+        "announcementText": { "type": "string", "maxLength": 200 },
+        "heroEyebrow": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "heroTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "heroSubtitle": { "type": "string", "minLength": 1, "maxLength": 320 },
+        "heroPrimaryCta": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "heroSecondaryCta": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "heroImage": { "type": "string", "minLength": 1, "maxLength": 220000 },
+        "featuredStoryId": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "featuredEyebrow": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "featuredHeading": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "trustItems": { "type": "array" },
+        "charactersHeading": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "charactersSubheading": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "parentsEyebrow": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "parentsHeading": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "parentsBody": { "type": "string", "minLength": 1, "maxLength": 350 },
+        "signupHeading": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "signupSubheading": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "footerTagline": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "footerCopyright": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "showHero": { "type": "boolean" },
+        "showTrustBar": { "type": "boolean" },
+        "showTonightsPick": { "type": "boolean" },
+        "showBrowseFilters": { "type": "boolean" },
+        "showCharactersSection": { "type": "boolean" },
+        "showParentsSection": { "type": "boolean" },
+        "enableLikes": { "type": "boolean" },
+        "enableComments": { "type": "boolean" },
+        "enableExercises": { "type": "boolean" },
+        "enableShareButton": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brandName",
+        "announcementEnabled",
+        "announcementText",
+        "heroEyebrow",
+        "heroTitle",
+        "heroSubtitle",
+        "heroPrimaryCta",
+        "heroSecondaryCta",
+        "heroImage",
+        "featuredStoryId",
+        "featuredEyebrow",
+        "featuredHeading",
+        "trustItems",
+        "charactersHeading",
+        "charactersSubheading",
+        "parentsEyebrow",
+        "parentsHeading",
+        "parentsBody",
+        "signupHeading",
+        "signupSubheading",
+        "footerTagline",
+        "footerCopyright",
+        "showHero",
+        "showTrustBar",
+        "showTonightsPick",
+        "showBrowseFilters",
+        "showCharactersSection",
+        "showParentsSection",
+        "enableLikes",
+        "enableComments",
+        "enableExercises",
+        "enableShareButton",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "ManagedCharacter": {
+      "title": "ManagedCharacter",
+      "description": "Admin-editable character card displayed on the Meet Bobo & Friends section.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["bobo", "pinky", "freddy", "tuki", "benny"] },
+        "order": { "type": "number" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "species": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "traits": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "outfit": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "bio": { "type": "string", "minLength": 1, "maxLength": 320 },
+        "image": { "type": "string", "minLength": 1, "maxLength": 220000 },
+        "emoji": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "order",
+        "name",
+        "species",
+        "role",
+        "traits",
+        "outfit",
+        "bio",
+        "image",
+        "emoji",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized admin UID granted CMS permissions in addition to the bootstrapped owner email.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "label", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/storyStats/{storyId}": {
+      "schema": { "$ref": "#/entities/StoryStats" },
+      "description": "Aggregate like and comment counts per story."
+    },
+    "/storyLikes/{likeId}": {
+      "schema": { "$ref": "#/entities/StoryLike" },
+      "description": "Individual user like documents keyed as {storyId}__{userId}."
+    },
+    "/storyComments/{commentId}": {
+      "schema": { "$ref": "#/entities/StoryComment" },
+      "description": "Family and friend comments posted on stories."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/ManagedStory" },
+      "description": "Admin-managed published and draft bedtime stories."
+    },
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Global storefront content, featured pick, announcement banner, and section/feature toggles (doc ID: frontend)."
+    },
+    "/characters/{characterId}": {
+      "schema": { "$ref": "#/entities/ManagedCharacter" },
+      "description": "Editable character profiles displayed on Meet Bobo & Friends."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Additional co-admin accounts authorized by the bootstrapped admin."
+    }
+  }
+}
