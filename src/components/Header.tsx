@@ -1,5 +1,6 @@
-import { Menu, ShieldCheck, X } from 'lucide-react';
+import { BookOpen, Menu, ShieldCheck, X } from 'lucide-react';
 import { useState } from 'react';
+import { BrandMoonIcon } from './BrandIcon';
 
 interface HeaderProps {
   brandName: string;
@@ -60,9 +61,7 @@ export function Header({
           onClick={onGoHome}
           className="font-display flex items-center gap-2 text-lg font-bold tracking-tight text-white transition-opacity hover:opacity-90 whitespace-nowrap shrink-0 sm:text-xl cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFC94D] rounded-lg"
         >
-          <span aria-hidden="true" className="text-xl sm:text-2xl">
-            🌙
-          </span>
+          <BrandMoonIcon className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" />
           <span>{brandName}</span>
         </button>
 
@@ -109,9 +108,10 @@ export function Header({
               setMobileMenuOpen(false);
               onReadTonightsStory();
             }}
-            className="rounded-full bg-[#FFC94D] px-4 py-2 text-xs font-extrabold text-[#232946] shadow-sm transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#ffd268] active:translate-y-0 whitespace-nowrap shrink-0 sm:px-5 sm:py-2.5 sm:text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#FFC94D] px-4 py-2 text-xs font-extrabold text-[#232946] shadow-sm transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#ffd268] active:translate-y-0 whitespace-nowrap shrink-0 sm:px-5 sm:py-2.5 sm:text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            {isReaderOpen ? "Tonight's Story" : "Read Tonight's Story"}
+            <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{isReaderOpen ? "Tonight's Story" : "Read Tonight's Story"}</span>
           </button>
 
           <button

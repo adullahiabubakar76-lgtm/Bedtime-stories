@@ -309,8 +309,8 @@ export function subscribeManagedStories(
 ) {
   const path = 'stories';
   const q = isAdmin
-    ? query(collection(db, path), limit(100))
-    : query(collection(db, path), where('status', '==', 'published'), limit(100));
+    ? query(collection(db, path), limit(150))
+    : query(collection(db, path), where('status', '==', 'published'), limit(150));
 
   return onSnapshot(
     q,

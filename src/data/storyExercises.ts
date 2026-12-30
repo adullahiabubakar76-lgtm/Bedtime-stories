@@ -1,4 +1,7 @@
 import { Story } from './stories';
+import { STORY_EXERCISES_BATCH_2 } from './storyExercisesBatch2';
+import { STORY_EXERCISES_BATCH_3 } from './storyExercisesBatch3';
+import { STORY_EXERCISES_BATCH_4 } from './storyExercisesBatch4';
 
 export interface StoryQuizQuestion {
   question: string;
@@ -590,6 +593,584 @@ export const STORY_EXERCISES: Record<string, StoryExercises> = {
       'Whisper one thankful thought before closing my eyes to sleep.',
     ],
   },
+  'pinky-shares-her-painted-pebbles': {
+    quiz: [
+      {
+        question: 'What did Pinky paint onto her five smooth river pebbles?',
+        options: ['Bright pink hearts and yellow stars', 'Green stripes', 'Purple numbers'],
+        correctIndex: 0,
+        encouragement: 'Yes! Pinky painted shiny hearts and stars—and they looked magical when shared!',
+      },
+      {
+        question: 'Where did all the friends place Pinky’s pebbles together?',
+        options: ['Around their sunny picnic ring between the daisies', 'Inside a dark cave', 'At the bottom of the pond'],
+        correctIndex: 0,
+        encouragement: 'Right! Sharing her sparkle stones made everyone’s picnic ring shine!',
+      },
+    ],
+    activeMoveTitle: 'Picnic Circle Pebble Dance',
+    activeMovePrompt:
+      'Walk smoothly around a cozy rug or pillow circle placing 5 pretend sparkle pebbles gently down—1, 2, 3, 4, 5—and smile big!',
+    kindnessMission: [
+      'Share one special toy, sticker, or craft supply with someone tomorrow.',
+      'Remember "Treasures shine twice as bright when shared in sunny light!"',
+    ],
+  },
+  'freddy-listens-by-the-moonlit-pond': {
+    quiz: [
+      {
+        question: 'Why did Pinky and Benny stop sharing at Twilight Story Circle?',
+        options: ['Freddy kept interrupting before they could finish speaking', 'It started snowing', 'A bear arrived'],
+        correctIndex: 0,
+        encouragement: 'Yes! Listening quietly lets every friend have a happy turn to speak.',
+      },
+      {
+        question: 'What secret sound did Freddy hear once he stayed calm and listened?',
+        options: ['A soft owl lullaby echoing across the water', 'A loud trumpet', 'A barking dog'],
+        correctIndex: 0,
+        encouragement: 'Right! Listening ears caught Pinky’s story, Benny’s clouds, AND the owl lullaby!',
+      },
+    ],
+    activeMoveTitle: 'Owl Listening Ears Freeze',
+    activeMovePrompt:
+      'Cup both hands gently behind your ears like big listening owl ears, stay super quiet for 5 seconds, and whisper the quietest sound you hear!',
+    kindnessMission: [
+      'Wait until my friend or parent finishes speaking before it is my turn tomorrow.',
+      'Use calm listening ears at story time or mealtime.',
+    ],
+  },
+  'bobo-tries-to-jump-rope': {
+    quiz: [
+      {
+        question: 'What did Benny tell Bobo to listen for before jumping the vine rope?',
+        options: ['The steady tap sound of the rope on the grass', 'Thunder in the sky', 'A whistle'],
+        correctIndex: 0,
+        encouragement: 'Yes! Listening to Tuki’s "Tap... hop!" beat helped Bobo find the rhythm!',
+      },
+      {
+        question: 'How many bouncy jumps in a row did Bobo finish after not giving up?',
+        options: ['Ten jumps in a row', 'Zero jumps', 'One jump'],
+        correctIndex: 0,
+        encouragement: 'Right! One through ten—all because Bobo didn’t quit after two tangles!',
+      },
+    ],
+    activeMoveTitle: 'Tap-Hop Rhythm Jumps',
+    activeMovePrompt:
+      'Clap a slow steady "Tap... hop!" beat with your hands, or do 5 soft, quiet springy jumps in place like Bobo mastering the rope!',
+    kindnessMission: [
+      'Try one more time calmly if I stumble or make a mistake in a game tomorrow.',
+      'Cheer loudly for a friend who is practicing something tricky.',
+    ],
+  },
+  'benny-helps-milo-carry-his-berries': {
+    quiz: [
+      {
+        question: 'What spilled out of Milo Hedgehog’s basket on Steep Acorn Path?',
+        options: ['Plump wild blueberries for Mama’s muffins', 'Yellow bananas', 'Painted blocks'],
+        correctIndex: 0,
+        encouragement: 'Yes! Milo tripped on a round stone and blueberries rolled everywhere!',
+      },
+      {
+        question: 'What did Benny do with his red plum snack before helping Milo?',
+        options: ['Tucked it inside his mint scarf pocket so both paws could help', 'Threw it away', 'Ate it while watching Milo'],
+        correctIndex: 0,
+        encouragement: 'Right! Gentle Benny paused his snack and turned berry-picking into teamwork!',
+      },
+    ],
+    activeMoveTitle: 'Helpful Berry Pickup Stretch',
+    activeMovePrompt:
+      'Pretend to bend down gently, scoop 5 imaginary rolling blueberries with both hands, and drop them safely into a friend’s basket!',
+    kindnessMission: [
+      'Help pick something up right away tomorrow if someone drops their things.',
+      'Pause what I am doing for 1 minute to lend a friendly hand.',
+    ],
+  },
+  'bobo-and-pinkys-lantern-walk': {
+    quiz: [
+      {
+        question: 'Why was baby owl Pippa standing alone beneath the fern leaf?',
+        options: ['Her paper lantern blew out and the dusk path felt dark in the back', 'She didn’t like apple cider', 'She lost her hat'],
+        correctIndex: 0,
+        encouragement: 'Yes! Pippa felt shy and worried until Bobo and Pinky slowed down to help!',
+      },
+      {
+        question: 'How did Bobo and Pinky help Pippa enjoy the Lantern Walk?',
+        options: ['Lit her lantern warmly and walked side by side beside her', 'Ran ahead to the cider cups', 'Told her to fly home'],
+        correctIndex: 0,
+        encouragement: 'Right! Walking side by side and sharing light made the finish celebration even sweeter!',
+      },
+    ],
+    activeMoveTitle: 'Slow Side-by-Side Lantern March',
+    activeMovePrompt:
+      'Hold both hands softly as if carrying a glowing golden lantern, take 6 calm, gentle walking steps across the room beside someone you love, and smile!',
+    kindnessMission: [
+      'Slow down tomorrow so nobody gets left behind during playtime or walks.',
+      'Invite someone shy to walk, sit, or play right beside me.',
+    ],
+  },
+  'tuki-says-sorry-for-loud-singing': {
+    quiz: [
+      {
+        question: 'Why did Tuki stop singing loudly outside Benny’s willow window?',
+        options: ['He saw sleepy Benny waking up tired and realized he startled him', 'He lost his voice', 'It started raining'],
+        correctIndex: 0,
+        encouragement: 'Yes! Tuki noticed Benny needed rest, said sorry, and switched to a soft whisper!',
+      },
+      {
+        question: 'What did Tuki hum at the end to help Benny feel cozy?',
+        options: ['A whisper-quiet lullaby softer than falling leaves', 'A loud drumbeat', 'Nothing at all'],
+        correctIndex: 0,
+        encouragement: 'Right! Soft indoor voices show thoughtful care when friends are resting!',
+      },
+    ],
+    activeMoveTitle: 'Loud Roar to Mouse Whisper',
+    activeMovePrompt:
+      'Stretch wide and whisper-hum a sleepy bird tune super softly—so quiet even a sleeping butterfly wouldn’t wake up!',
+    kindnessMission: [
+      'Use my calm indoor voice tomorrow whenever someone is resting, reading, or sleeping.',
+      'Say sorry gently if my noise startles someone by mistake.',
+    ],
+  },
+  'pinky-tells-the-truth-about-the-berry-pie': {
+    quiz: [
+      {
+        question: 'What left a purple clue right on Pinky’s white cheek?',
+        options: ['Tasting Mummy Bunny’s cooling blackberry pie early', 'Painting pebbles', 'Picking flowers'],
+        correctIndex: 0,
+        encouragement: 'Yes! Pinky hid her paw at first, then told Mummy the honest truth!',
+      },
+      {
+        question: 'What did Mummy Bunny do after Pinky confessed honestly?',
+        options: ['Gave her a warm bunny hug and handed her a washcloth', 'Threw the pie away', 'Sent her outside'],
+        correctIndex: 0,
+        encouragement: 'Right! Telling the truth lifted that prickly knot right out of Pinky’s heart!',
+      },
+    ],
+    activeMoveTitle: 'Brave Truth Heart-Hug',
+    activeMovePrompt:
+      'Shake out any nervous tummy wiggles with a gentle wiggle dance, then give yourself or a grown-up a big honest hug!',
+    kindnessMission: [
+      'Tell the truth bravely right away tomorrow even if I sneak or spill something.',
+      'Wait patiently when grown-ups ask us not to touch hot food yet.',
+    ],
+  },
+  'bobo-waits-for-the-moonflower': {
+    quiz: [
+      {
+        question: 'When does a silvery Moonflower open its glowing petals?',
+        options: ['At twilight when the evening stars peek out', 'Right at breakfast', 'Only underground'],
+        correctIndex: 0,
+        encouragement: 'Yes! Trying to pry buds early can hurt them—waiting until twilight brings the magic!',
+      },
+      {
+        question: 'How did Bobo pass the afternoon happily while waiting?',
+        options: ['Watered the roots, counted dragonflies, and made daisy bracelets with Pinky', 'Stared angrily at the pot', 'Picked all the leaves'],
+        correctIndex: 0,
+        encouragement: 'Right! Quiet joyful activities make waiting feel easy and peaceful!',
+      },
+    ],
+    activeMoveTitle: 'Slow Blooming Moonflower',
+    activeMovePrompt:
+      'Curl both hands tightly closed like a sleepy flower bud, breathe slowly 1-2-3, then gently open your fingers wide like a blooming moonflower!',
+    kindnessMission: [
+      'Pick a calm game or craft next time I have to wait for something special.',
+      'Be gentle with plants, flowers, and living things around me.',
+    ],
+  },
+  'freddy-is-brave-at-swimming-lessons': {
+    quiz: [
+      {
+        question: 'Why did Freddy grip the grassy bank at Clear Creek?',
+        options: ['He felt nervous floating out toward the deep lily-pad buoy', 'The water was frozen', 'He forgot his goggles'],
+        correctIndex: 0,
+        encouragement: 'Yes! Deep water felt scary at first, and Papa Frog stayed right beside him!',
+      },
+      {
+        question: 'What helped Freddy swim all the way out to the buoy?',
+        options: ['Slow belly breaths and calm steady kicks one stroke at a time', 'Closing his eyes and jumping wildly', 'Staying on shore'],
+        correctIndex: 0,
+        encouragement: 'Right! Calm breaths and steady practice turn wobbly nerves into proud courage!',
+      },
+    ],
+    activeMoveTitle: 'Dry-Land Frog Floats & Kicks',
+    activeMovePrompt:
+      'Sit safely on the bed or rug, blow 3 soft imaginary pond bubbles, and do 6 gentle slow flutter kicks with your legs!',
+    kindnessMission: [
+      'Listen closely to my teacher or parent when learning a new active skill.',
+      'Take one calm deep breath before trying something that feels unfamiliar.',
+    ],
+  },
+  'benny-thanks-the-acorn-jar': {
+    quiz: [
+      {
+        question: 'Why did Benny feel glum at bedtime?',
+        options: ['His favorite striped marble pebble rolled into a burrow', 'He lost his scarf', 'Dinner was cold'],
+        correctIndex: 0,
+        encouragement: 'Yes! Losing a favorite treasure felt frustrating until Mummy started the Thankful Acorn Jar!',
+      },
+      {
+        question: 'What did each shiny golden acorn in the jar stand for?',
+        options: ['One kind or joyful moment from Benny’s day', 'A snack for breakfast', 'A bedtime rule'],
+        correctIndex: 0,
+        encouragement: 'Right! Naming five good moments turned Benny’s bedtime blues into warm smiles!',
+      },
+    ],
+    activeMoveTitle: '5-Acorn Bedtime Count',
+    activeMovePrompt:
+      'Pretend to drop 5 invisible golden acorns into a cozy jar—clink, clink, clink—naming one happy thing from today on each finger!',
+    kindnessMission: [
+      'Share at least two things I am thankful for before going to sleep tomorrow.',
+      'Encourage a friend if they lose a toy or have a tough day.',
+    ],
+  },
+  'pinky-finishes-the-starry-puzzle': {
+    quiz: [
+      {
+        question: 'Why did Pinky want to quit her thirty-piece wooden puzzle?',
+        options: ['The dark blue sky pieces all looked alike and felt confusing', 'Pieces were missing', 'Bobo hid the box'],
+        correctIndex: 0,
+        encouragement: 'Yes! Grabbing random middle pieces made the puzzle feel too big at first!',
+      },
+      {
+        question: 'What smart trick helped Pinky finish all thirty pieces?',
+        options: ['Sorting straight border edges and colors first, step by step', 'Forcing pieces together', 'Starting over tomorrow'],
+        correctIndex: 0,
+        encouragement: 'Right! Breaking big jobs into small tidy steps makes hard tasks click right together!',
+      },
+    ],
+    activeMoveTitle: 'Puzzle Piece Stretch & Snap',
+    activeMovePrompt:
+      'Reach wide left and right like gathering border puzzle pieces, bring both hands cleanly together with a gentle clap—SNAP!—and beam proudly!',
+    kindnessMission: [
+      'Break tricky schoolwork or chores into smaller steps before giving up.',
+      'Offer a helpful sorting tip if a friend feels stuck on a puzzle or game.',
+    ],
+  },
+  'freddy-helps-build-the-duckling-bridge': {
+    quiz: [
+      {
+        question: 'Who needed help crossing swirling Little Brook?',
+        options: ['Five tiny yellow ducklings trying to reach Mama Duck', 'Three giant hippos', 'Tuki the toucan'],
+        correctIndex: 0,
+        encouragement: 'Yes! Rain made Little Brook too wide for the baby ducklings to cross alone!',
+      },
+      {
+        question: 'How did Freddy and his pals get the ducklings safely across?',
+        options: ['Formed a Helping Hands Relay to build a sturdy stepping-stone bridge', 'Told them to swim fast', 'Built a treehouse'],
+        correctIndex: 0,
+        encouragement: 'Right! Active teamwork built a safe dry crossing straight into Mama Duck’s hug!',
+      },
+    ],
+    activeMoveTitle: 'Stepping-Stone Helper Relay',
+    activeMovePrompt:
+      'Take 5 careful imaginary stepping-stone steps across your bedroom rug—1, 2, 3, 4, 5—pretending to guide fluffy ducklings safely home!',
+    kindnessMission: [
+      'Look for someone smaller or younger who needs a helping hand tomorrow.',
+      'Team up joyfully with friends or siblings to finish a big job faster.',
+    ],
+  },
+  'tuki-forgives-the-pine-cone-spill': {
+    quiz: [
+      {
+        question: 'What accidentally scattered Tuki’s autumn rainbow craft table?',
+        options: ['Bobo’s tossed moss ball landed sideways on the table', 'A sneaky fox', 'Heavy snow'],
+        correctIndex: 0,
+        encouragement: 'Yes! Bobo aimed too close by mistake and felt awful right away.',
+      },
+      {
+        question: 'What helped Tuki let go of his puffed-up angry feathers?',
+        options: ['Forgiving Bobo and rebuilding the mobile together as friends', 'Throwing away the leaves', 'Leaving the meadow'],
+        correctIndex: 0,
+        encouragement: 'Right! Forgiveness turned a spilled mess into an even brighter rainbow mobile!',
+      },
+    ],
+    activeMoveTitle: 'Smooth Feathers Calm-Down',
+    activeMovePrompt:
+      'Puff your shoulders up tight for 2 seconds like grumpy Tuki, then drop them softly down—smooth, calm, and smiling!',
+    kindnessMission: [
+      'Accept sincere apologies kindly when someone spills or bumps something by accident.',
+      'Help rebuild or clean up together right away.',
+    ],
+  },
+  'benny-brushes-his-teeth-before-bed': {
+    quiz: [
+      {
+        question: 'Why did Papa Sloth remind Benny to brush before jumping into bed?',
+        options: ['To gently brush away sticky honey sugar bugs from supper', 'To stay awake till midnight', 'To wash his scarf'],
+        correctIndex: 0,
+        encouragement: 'Yes! Brushing in gentle circles chases sticky sugar bugs safely away!',
+      },
+      {
+        question: 'How did Benny’s mouth feel after his thirty-second Sparkle Song brush?',
+        options: ['Fresh as morning clover with a bright sparkling grin', 'Sticky with honey', 'Sad and grumpy'],
+        correctIndex: 0,
+        encouragement: 'Right! Healthy bedtime habits make our smiles sparkle for sweet sleep!',
+      },
+    ],
+    activeMoveTitle: '30-Second Circle Brush Dance',
+    activeMovePrompt:
+      'Hold an invisible mint toothbrush and trace gentle tiny circles in the air—left, right, top, bottom—for 10 cheerful seconds, then flash your biggest grin!',
+    kindnessMission: [
+      'Brush my teeth cheerfully tonight and tomorrow morning without fussing.',
+      'Remind myself that healthy habits keep my body strong and cozy.',
+    ],
+  },
+  'bobo-shares-the-sunny-swing': {
+    quiz: [
+      {
+        question: 'Why did Pinky and Benny stop cheering beneath the oak swing?',
+        options: ['Bobo kept swinging past twenty pushes without sharing a turn', 'The swing rope broke', 'Lunchtime ended'],
+        correctIndex: 0,
+        encouragement: 'Yes! Bobo noticed his friends looked left out and hopped off to share turns!',
+      },
+      {
+        question: 'What did Bobo do right after hopping off the swing for Pinky?',
+        options: ['Gave Pinky ten joyful sky-high pushes while Benny counted', 'Ran away to hide', 'Climbed the roof'],
+        correctIndex: 0,
+        encouragement: 'Right! Sharing turns and pushing each other doubled everyone’s giggles!',
+      },
+    ],
+    activeMoveTitle: 'Count 10 Gentle Swing Pushes',
+    activeMovePrompt:
+      'Stand safely and do 10 smooth forward arm-pushes as if gently pushing Pinky high toward the sunny clouds—1 through 10—and bow politely to trade turns!',
+    kindnessMission: [
+      'Trade turns cheerfully on swings, slides, or favorite toys tomorrow.',
+      'Offer to push or cheer on a friend while waiting my turn.',
+    ],
+  },
+  'benny-listens-to-the-whispering-trail': {
+    quiz: [
+      {
+        question: 'Why did Benny almost step onto the prickly left path?',
+        options: ['He was humming loudly and missed Tuki’s trail tip', 'It was pitch black', 'Freddy pushed him'],
+        correctIndex: 0,
+        encouragement: 'Yes! Pausing his humming let Benny hear the crystal brook and help a little turtle too!',
+      },
+      {
+        question: 'What gentle creature did Benny help once he used his quiet listening ears?',
+        options: ['A lost baby turtle behind a fern', 'A sleepy bear', 'A giant owl'],
+        correctIndex: 0,
+        encouragement: 'Right! Quiet listening ears help us stay safe and notice others needing care!',
+      },
+    ],
+    activeMoveTitle: 'Trail Sound Freeze & Step',
+    activeMovePrompt:
+      'Take 4 slow, whisper-quiet hiking steps across your room, FREEZE cleanly with both hands beside your ears, and listen for the softest sound nearby!',
+    kindnessMission: [
+      'Pause talking or humming right away when a grown-up gives directions tomorrow.',
+      'Keep my ears open for anyone who might need a small helper.',
+    ],
+  },
+  'pinky-waits-for-the-golden-paint': {
+    quiz: [
+      {
+        question: 'What happened when Pinky tried tugging the golden paint jar before Bobo finished?',
+        options: ['A gold droplet splashed onto her sleeve', 'The table disappeared', 'She won a prize'],
+        correctIndex: 0,
+        encouragement: 'Yes! Reaching impatiently caused a splash—and sky-blue clouds made waiting fun!',
+      },
+      {
+        question: 'What did Benny suggest Pinky paint while waiting politely?',
+        options: ['Fluffy sky-blue clouds above her green hill', 'Nothing at all', 'Black scribbles'],
+        correctIndex: 0,
+        encouragement: 'Right! Painting clouds kept art time calm until Bobo happily shared the gold!',
+      },
+    ],
+    activeMoveTitle: 'Fluffy Cloud Brush Swirls',
+    activeMovePrompt:
+      'Swirl both arms softly in the air like painting 3 giant fluffy sky-blue clouds, wait 3 calm seconds, then tap pretend shimmering gold stars everywhere!',
+    kindnessMission: [
+      'Find a calm activity while waiting my turn with shared crayons or toys tomorrow.',
+      'Keep hands to myself instead of tugging things from a friend’s workspace.',
+    ],
+  },
+  'tuki-tells-the-truth-about-the-map': {
+    quiz: [
+      {
+        question: 'How did Grandpa Owl’s raspberry map blow down into the cattails?',
+        options: ['Tuki did a playful midair flip-flop and the map slipped in the breeze', 'Bobo hid it', 'Rain washed it away'],
+        correctIndex: 0,
+        encouragement: 'Yes! Telling the honest truth let Freddy and his pals turn it into a fun map-making rescue!',
+      },
+      {
+        question: 'How did Tuki’s friends react when he confessed honestly?',
+        options: ['They encouraged him and helped draw a fresh trail map together', 'They went home angry', 'They stayed silent'],
+        correctIndex: 0,
+        encouragement: 'Right! Honest words invite helpful friends right into the rescue!',
+      },
+    ],
+    activeMoveTitle: 'Bird’s-Eye Map Lookout',
+    activeMovePrompt:
+      'Flap wide gently like Tuki scanning the sunny valley, shade your eyes to spot an imaginary raspberry patch, and trace a big happy map in the air!',
+    kindnessMission: [
+      'Tell the truth bravely tomorrow if I misplace or drop something borrowed.',
+      'Offer a helpful idea when a friend loses something by accident.',
+    ],
+  },
+  'bobo-is-brave-at-the-checkup': {
+    quiz: [
+      {
+        question: 'What helped Bobo feel less jittery about Dr. Owl’s cold stethoscope?',
+        options: ['Testing it gently on his stuffed banana-bear first', 'Running back down the steps', 'Closing his eyes tightly'],
+        correctIndex: 0,
+        encouragement: 'Yes! Seeing how gently the stethoscope listened to his bear made Bobo smile!',
+      },
+      {
+        question: 'What happy sound did Bobo hear through the silver-moon stethoscope?',
+        options: ['His own strong, steady thump-thump heartbeat', 'Loud thunder', 'A frog croaking'],
+        correctIndex: 0,
+        encouragement: 'Right! Checkups show how wonderfully our healthy bodies are growing!',
+      },
+    ],
+    activeMoveTitle: 'Strong Heartbeat & Tall Stretch',
+    activeMovePrompt:
+      'Place one gentle hand over your heart to feel its steady thump-thump beat, take one calm slow breath, and stretch super tall as if measuring your height!',
+    kindnessMission: [
+      'Take slow deep breaths and ask gentle questions if I feel nervous at a checkup.',
+      'Celebrate how strong and healthy my growing body is tonight!',
+    ],
+  },
+  'freddy-gives-thanks-for-raindrops': {
+    quiz: [
+      {
+        question: 'Why did Papa Frog smile when fluffy gray rain clouds floated above Silver Pond?',
+        options: ['The rain gave the dry pond and thirsty garden a cool refreshing drink', 'He wanted indoor snow', 'He lost his hat'],
+        correctIndex: 0,
+        encouragement: 'Yes! Soft raindrops refreshed the lily pads and fed Pinky’s garden!',
+      },
+      {
+        question: 'What did Freddy say he felt thankful for at suppertime?',
+        options: ['Cool pond water, yummy pea soup, and bouncy friends', 'Only noisy thunder', 'Being bored indoors'],
+        correctIndex: 0,
+        encouragement: 'Right! Counting everyday gifts fills our hearts with sunny joy!',
+      },
+    ],
+    activeMoveTitle: 'Raindrop Finger Taps & Grateful Hop',
+    activeMovePrompt:
+      'Tap your fingertips softly on your knees like gentle silver raindrops—plink, plop, patter—then do one cheerful thankful frog hop!',
+    kindnessMission: [
+      'Say thank you for something in nature tomorrow (like cool water, trees, or sunshine).',
+      'Thank whoever prepares my cozy meals and bedtime space tonight.',
+    ],
+  },
+  'bobo-says-sorry-for-grabbing-the-ball': {
+    quiz: [
+      {
+        question: 'Why did Pinky and Freddy pause the Pass-and-Bounce game?',
+        options: ['Bobo snatched the ball right out of Benny’s paws instead of waiting', 'The ball popped', 'Dinner rang early'],
+        correctIndex: 0,
+        encouragement: 'Yes! Bobo saw grabbing hurt Benny’s feelings and apologized warmly.',
+      },
+      {
+        question: 'How did Bobo fix things with Benny right away?',
+        options: ['Handed the ball back gently with both paws and said sorry looking him in the eyes', 'Ran away with the ball', 'Blamed Freddy'],
+        correctIndex: 0,
+        encouragement: 'Right! Gentle hands and a real apology brought everyone’s cheering smiles back!',
+      },
+    ],
+    activeMoveTitle: 'Gentle Two-Handed Pass',
+    activeMovePrompt:
+      'Pretend to catch an invisible big striped beach ball softly with both hands, pause calmly for 2 seconds, and roll-pass it kindly to a friend!',
+    kindnessMission: [
+      'Use gentle hands and wait for fair passes during games tomorrow.',
+      'Look my friend in the eyes and say sorry right away if I ever grab too fast.',
+    ],
+  },
+  'tuki-never-gives-up-on-the-nest': {
+    quiz: [
+      {
+        question: 'Why did Tuki’s first twig porch keep sliding off the oak branches?',
+        options: ['He laid the twigs straight side-by-side without weaving them around the branch', 'The twigs were invisible', 'Snow melted it'],
+        correctIndex: 0,
+        encouragement: 'Yes! Laying sticks loosely made them slide—until Benny’s criss-cross weaving tip!',
+      },
+      {
+        question: 'What happened on Tuki’s third try when he criss-crossed the twigs tightly?',
+        options: ['The sturdy twig porch stayed strong even in the evening breeze', 'It blew away faster', 'He stopped building'],
+        correctIndex: 0,
+        encouragement: 'Right! Trying a smarter way instead of quitting built a cozy porch!',
+      },
+    ],
+    activeMoveTitle: 'Criss-Cross Weaver Arms',
+    activeMovePrompt:
+      'Cross your arms gently over and under—criss, cross, tuck—like Tuki weaving sturdy willow twigs, then fold your hands proudly like a finished cozy nest!',
+    kindnessMission: [
+      'Try a brand-new strategy instead of quitting if a craft or tower falls down tomorrow.',
+      'Share a helpful building tip kindly with a friend.',
+    ],
+  },
+  'pinky-helps-tidy-up-craft-day': {
+    quiz: [
+      {
+        question: 'Why did Pinky turn around halfway out the door to recess?',
+        options: ['She saw paper scraps and paint jars covering Miss Squirrel’s craft room', 'She forgot her straw hat', 'It started snowing'],
+        correctIndex: 0,
+        encouragement: 'Yes! Pinky stayed to help Miss Squirrel—and inspired Bobo and Freddy to help too!',
+      },
+      {
+        question: 'What happened when Pinky, Bobo, and Freddy turned clean-up into a relay?',
+        options: ['The whole craft room sparkled tidy in sixty seconds', 'Recess ended early', 'They spilled more glitter'],
+        correctIndex: 0,
+        encouragement: 'Right! Many helpful paws make big tidy-up jobs fast and fun!',
+      },
+    ],
+    activeMoveTitle: '60-Second Helper Pickup',
+    activeMovePrompt:
+      'Look around right where you are and put 3 things neatly in their home—1, 2, 3—as fast and safely as Pinky’s craft-room team!',
+    kindnessMission: [
+      'Help clean up one shared mess at home or school tomorrow before running off to play.',
+      'Notice grown-ups working hard and ask, "How can I help?"',
+    ],
+  },
+  'freddy-forgives-the-muddy-kick': {
+    quiz: [
+      {
+        question: 'How did the muddy soccer ball hit Freddy’s tummy?',
+        options: ['Bobo’s shoe slipped on wet clover during a clearing kick by accident', 'Bobo aimed at him on purpose', 'Tuki dropped it'],
+        correctIndex: 0,
+        encouragement: 'Yes! Bobo slipped by pure accident and rushed straight over with a towel.',
+      },
+      {
+        question: 'What let everyone finish the last five minutes of the match happily?',
+        options: ['Freddy forgave Bobo, bumped fists gently, and kept playing smiling', 'Everyone left the field', 'They hid the soccer ball'],
+        correctIndex: 0,
+        encouragement: 'Right! Forgiveness turns accidental bumps into great teamwork!',
+      },
+    ],
+    activeMoveTitle: 'Friendly Teammate Fist-Bump',
+    activeMovePrompt:
+      'Pretend to catch one gentle imaginary soccer pass, smile wide, and offer a warm high-five or gentle fist-bump to someone nearby!',
+    kindnessMission: [
+      'Forgive a teammate quickly if they bump or miss a pass during games tomorrow.',
+      'Check on a friend right away if a ball or toy bumps someone by accident.',
+    ],
+  },
+  'fifty-stars-over-whispering-woods': {
+    quiz: [
+      {
+        question: 'How many glowing paper stars did the friends hang across the oak garland?',
+        options: ['Fifty glowing golden stars', 'Five stars', 'Twelve stars'],
+        correctIndex: 0,
+        encouragement: 'Yes! Fifty shining stars celebrating fifty wonderful lessons together!',
+      },
+      {
+        question: 'What lights up our own lives just like the fifty paper lanterns?',
+        options: ['Every small choice to share, tell the truth, listen, forgive, and be kind', 'Keeping everything to ourselves', 'Staying grumpy all day'],
+        correctIndex: 0,
+        encouragement: 'Right! Fifty stories, fifty stars—kindness heals and love is ours!',
+      },
+    ],
+    activeMoveTitle: 'Fifty Stars Goodnight Twinkle',
+    activeMovePrompt:
+      'Wiggle all ten fingers softly high overhead like twinkling stars five times—10, 20, 30, 40, 50 stars!—then drift gently down into your cozy pillow!',
+    kindnessMission: [
+      'Choose one kind lesson from Whispering Woods to shine brightly tomorrow.',
+      'Whisper "Goodnight!" to Bobo, Pinky, Freddy, Benny, and Tuki before sleep.',
+    ],
+  },
+  ...STORY_EXERCISES_BATCH_2,
+  ...STORY_EXERCISES_BATCH_3,
+  ...STORY_EXERCISES_BATCH_4,
 };
 
 export function getStoryExercises(story: Story & { exercises?: StoryExercises }): StoryExercises {

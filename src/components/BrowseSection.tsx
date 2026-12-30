@@ -1,8 +1,20 @@
-import { Check, Heart, MessageCircle, Search, Share2, X } from 'lucide-react';
+import {
+  BookOpen,
+  Check,
+  Footprints,
+  Heart,
+  MessageCircle,
+  RotateCcw,
+  Search,
+  Share2,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { useState } from 'react';
 import { Character, CharacterId } from '../data/characters';
 import { AgeFilter, MORALS_LIST, MoralCategory, Story } from '../data/stories';
 import { StoryStatsData } from '../lib/storyCommunity';
+import { MoralIcon } from './BrandIcon';
 import { StoryCoverArt } from './StoryCoverArt';
 
 interface BrowseSectionProps {
@@ -122,13 +134,14 @@ export function BrowseSection({
               <button
                 type="button"
                 onClick={() => onSelectMoral('All')}
-                className={`min-h-[40px] rounded-full px-4 py-2 text-sm font-extrabold transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E2A5A] ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 py-2 text-sm font-extrabold transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E2A5A] ${
                   selectedMoral === 'All'
                     ? 'bg-[#1E2A5A] text-white shadow-md'
                     : 'bg-[#232946]/8 text-[#232946] hover:bg-[#232946]/15'
                 }`}
               >
-                All Morals
+                <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>All Morals</span>
               </button>
 
               {MORALS_LIST.map((moralItem) => {
@@ -138,11 +151,12 @@ export function BrowseSection({
                     key={moralItem.name}
                     type="button"
                     onClick={() => onSelectMoral(isSelected ? 'All' : moralItem.name)}
-                    className={`min-h-[40px] rounded-full px-4 py-2 text-sm font-extrabold transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E2A5A] ${
+                    className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 py-2 text-sm font-extrabold transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E2A5A] ${
                       isSelected ? moralItem.activeBgClass : moralItem.bgClass
                     }`}
                   >
-                    {moralItem.name}
+                    <MoralIcon moral={moralItem.name} className="h-4 w-4 shrink-0" />
+                    <span>{moralItem.name}</span>
                   </button>
                 );
               })}
@@ -189,13 +203,14 @@ export function BrowseSection({
                 type="button"
                 onClick={onToggleActivePlayOnly}
                 aria-pressed={activePlayOnly}
-                className={`min-h-[40px] rounded-full px-4 py-2 text-sm font-extrabold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 py-2 text-sm font-extrabold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   activePlayOnly
                     ? 'bg-[#7ED6B2] text-[#232946] shadow-sm'
                     : 'bg-[#7ED6B2]/20 text-[#1E2A5A] ring-1 ring-[#7ED6B2]/45 hover:bg-[#7ED6B2]/40'
                 }`}
               >
-                Active Play Stories
+                <Footprints className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Active Play Stories</span>
               </button>
             </div>
           </div>
@@ -281,9 +296,10 @@ export function BrowseSection({
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="rounded-full bg-[#B8A9E8]/25 px-4 py-2 text-sm font-extrabold text-[#1E2A5A] transition-colors hover:bg-[#B8A9E8]/45 whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#B8A9E8]/25 px-4 py-2 text-sm font-extrabold text-[#1E2A5A] transition-colors hover:bg-[#B8A9E8]/45 whitespace-nowrap cursor-pointer"
               >
-                Reset Filters
+                <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Reset Filters</span>
               </button>
             )}
           </div>
@@ -414,9 +430,10 @@ export function BrowseSection({
                             e.stopPropagation();
                             onOpenStory(story);
                           }}
-                          className="w-full rounded-full bg-[#1E2A5A] py-2.5 text-sm font-extrabold text-white transition-colors group-hover:bg-[#FF7B8A] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFC94D]"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1E2A5A] py-2.5 text-sm font-extrabold text-white transition-colors group-hover:bg-[#FF7B8A] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFC94D]"
                         >
-                          Read Story
+                          <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span>Read Story</span>
                         </button>
                       </div>
                     </div>

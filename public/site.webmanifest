@@ -1,0 +1,17 @@
+{
+  "name": "Bobo Bedtime Stories",
+  "short_name": "Bobo Stories",
+  "description": "Calm 5-minute bedtime moral stories for kids ages 3-7.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF7E8",
+  "theme_color": "#1E2A5A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

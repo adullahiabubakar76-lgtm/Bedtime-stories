@@ -1,3 +1,4 @@
+import { BookOpen } from 'lucide-react';
 import { Character, CharacterId } from '../data/characters';
 
 interface CharactersSectionProps {
@@ -69,9 +70,10 @@ export function CharactersSection({
                 <button
                   type="button"
                   onClick={() => onFilterByCharacter(char.id)}
-                  className="mt-4 w-full rounded-full bg-[#FFF7E8] py-2 text-xs font-extrabold text-[#1E2A5A] ring-1 ring-[#1E2A5A]/15 transition-colors hover:bg-[#FFC94D] hover:ring-[#FFC94D] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E2A5A]"
+                  className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#FFF7E8] py-2 text-xs font-extrabold text-[#1E2A5A] ring-1 ring-[#1E2A5A]/15 transition-colors hover:bg-[#FFC94D] hover:ring-[#FFC94D] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E2A5A]"
                 >
-                  Read {char.name}&apos;s Stories
+                  <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Read {char.name}&apos;s Stories</span>
                 </button>
               </div>
             </article>

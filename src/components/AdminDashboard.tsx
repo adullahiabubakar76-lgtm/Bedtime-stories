@@ -856,7 +856,7 @@ export function AdminDashboard({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-display text-2xl font-extrabold text-[#232946]">
-                  Story Library Manager ({allStories.length} / 50 Goal)
+                  Story Library Manager ({allStories.length} / 110 Goal)
                 </h2>
                 <p className="text-sm text-[#232946]/70">
                   Publish new stories, edit text or scenes, hide drafts, or pin Tonight&apos;s

@@ -1,3 +1,4 @@
+import { BookOpen, Compass, Sparkles } from 'lucide-react';
 import { Character } from '../data/characters';
 import { SiteConfig } from '../data/siteConfig';
 
@@ -90,7 +91,7 @@ export function HeroSection({
         {/* Left Column: Copy & CTAs */}
         <div className="text-center lg:col-span-6 lg:text-left">
           <p className="mb-3 inline-flex items-center gap-2 text-sm font-bold tracking-wide text-[#FFC94D]">
-            <span aria-hidden="true">✨</span>
+            <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{config.heroEyebrow}</span>
           </p>
 
@@ -109,16 +110,18 @@ export function HeroSection({
             <button
               type="button"
               onClick={onStartReading}
-              className="w-full rounded-full bg-[#FF7B8A] px-7 py-3.5 text-base font-extrabold text-white shadow-lg shadow-[#FF7B8A]/25 transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#ff6678] active:translate-y-0 whitespace-nowrap shrink-0 sm:w-auto cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC94D]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FF7B8A] px-7 py-3.5 text-base font-extrabold text-white shadow-lg shadow-[#FF7B8A]/25 transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#ff6678] active:translate-y-0 whitespace-nowrap shrink-0 sm:w-auto cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC94D]"
             >
-              {config.heroPrimaryCta}
+              <BookOpen className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span>{config.heroPrimaryCta}</span>
             </button>
             <button
               type="button"
               onClick={onBrowseByMoral}
-              className="w-full rounded-full border-2 border-[#FFC94D]/80 bg-white/10 px-7 py-3.5 text-base font-bold text-[#FFC94D] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#FFC94D] hover:text-[#232946] active:translate-y-0 whitespace-nowrap shrink-0 sm:w-auto cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#FFC94D]/80 bg-white/10 px-7 py-3.5 text-base font-bold text-[#FFC94D] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#FFC94D] hover:text-[#232946] active:translate-y-0 whitespace-nowrap shrink-0 sm:w-auto cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              {config.heroSecondaryCta}
+              <Compass className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span>{config.heroSecondaryCta}</span>
             </button>
           </div>
         </div>

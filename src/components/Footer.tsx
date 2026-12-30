@@ -1,5 +1,6 @@
 import { ShieldCheck } from 'lucide-react';
 import { MORALS_LIST, MoralCategory } from '../data/stories';
+import { BrandMoonIcon } from './BrandIcon';
 
 interface FooterProps {
   brandName: string;
@@ -33,7 +34,7 @@ export function Footer({
               onClick={onGoHome}
               className="font-display flex items-center gap-2 text-xl font-extrabold text-white hover:text-[#FFC94D] cursor-pointer"
             >
-              <span aria-hidden="true">🌙</span>
+              <BrandMoonIcon className="h-7 w-7 shrink-0" />
               <span>{brandName}</span>
             </button>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/75">{footerTagline}</p>
